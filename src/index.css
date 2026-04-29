@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap');
+
+@theme {
+  --font-sans: "Inter", "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #1565c0;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 font-sans;
+  }
+}
+
+/* Custom Components using standard CSS or @apply with built-in classes */
+.card {
+  @apply bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden;
+}
+
+.input-field {
+  @apply w-full px-3 py-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all;
+}
+
+.btn {
+  @apply px-4 py-2 rounded-md font-medium transition-all active:scale-95 disabled:opacity-50 disabled:active:scale-100;
+}
+
+.btn-primary {
+  @apply bg-primary text-white hover:bg-blue-700 shadow-sm px-4 py-2 rounded-md font-medium transition-all active:scale-95 disabled:opacity-50 disabled:active:scale-100;
+}
+
+.btn-secondary {
+  @apply bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 px-4 py-2 rounded-md font-medium transition-all active:scale-95 disabled:opacity-50 disabled:active:scale-100;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .card {
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+  }
+}
+
+
